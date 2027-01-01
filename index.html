@@ -256,6 +256,41 @@
       box-shadow: 0 8px 18px rgba(66, 7, 14, 0.22);
     }
 
+    /* Event Accordion Rows */
+    .event-list { display: flex; flex-direction: column; gap: 12px; }
+    .event-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--maroon, #6b0f1a);
+      background: var(--white, #ffffff);
+      color: var(--maroon-dark, #42070e);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .event-row:hover { transform: translateY(-1px); }
+    .event-row[aria-expanded="true"] {
+      background: var(--maroon-dark, #42070e);
+      color: var(--gold, #f4b400);
+    }
+    .event-icon { font-size: 1.25rem; line-height: 1; font-weight: 800; }
+    .event-panel {
+      display: none;
+      background: var(--white, #ffffff);
+      border: 1px solid rgba(107, 15, 26, 0.2);
+      border-top: 4px solid var(--gold, #f4b400);
+      border-radius: 0 0 12px 12px;
+      padding: 18px;
+      margin-top: -6px;
+    }
+    .event-panel.open { display: block; }
+
     /* Leadership Card */
     .leader-card {
       background: var(--white); padding: 22px 20px; border-radius: 12px;
@@ -281,20 +316,10 @@
       gap: 12px; background: #fff6dc; border-left: 5px solid var(--gold);
       padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; text-align: center;
     }
-    .fb-embed-wrap {
-      padding: 14px;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-    }
+    .fb-embed-wrap { padding: 14px; display: flex; justify-content: center; overflow: hidden; }
     .fb-embed-wrap iframe {
-      width: 100%;
-      max-width: 540px;
-      height: 580px;
-      border: 0;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
+      width: 100%; max-width: 540px; height: 580px;
+      border: 0; border-radius: 8px; display: block; margin: 0 auto;
     }
 
     .stats-strip {
@@ -377,30 +402,13 @@
     footer {
       background: var(--maroon-dark); color: #f3e6e6; text-align: center; padding: 26px 16px; border-top: 4px solid var(--gold);
     }
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .footer-brand strong {
-      font-size: 1rem;
-      color: var(--white);
-      font-weight: 700;
-    }
-    .footer-motto {
-      font-size: 0.84rem;
-      color: var(--gold);
-    }
+    .footer-brand { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .footer-brand strong { font-size: 1rem; color: var(--white); font-weight: 700; }
+    .footer-motto { font-size: 0.84rem; color: var(--gold); }
     .footer-socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
     .footer-socials a { color: var(--gold-light); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
     .footer-socials a:hover { color: var(--gold); text-decoration: underline; }
-    .footer-credit {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: rgba(243, 230, 230, 0.72);
-      letter-spacing: 0.2px;
-    }
+    .footer-credit { margin-top: 8px; font-size: 0.78rem; color: rgba(243, 230, 230, 0.72); letter-spacing: 0.2px; }
 
     .form-box label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--maroon-dark); margin-bottom: 6px; }
     .form-box input, .form-box textarea {
@@ -424,89 +432,39 @@
       border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.35rem; font-weight: 800; cursor: pointer;
     }
 
-    /* Phone & Tablet Drawer View */
     @media (max-width: 768px) {
-      .navbar {
-        flex-wrap: nowrap;
-        padding: 10px 14px;
-      }
+      .navbar { flex-wrap: nowrap; padding: 10px 14px; }
       .logo-img { width: 40px; height: 40px; }
       .logo-text h1 { font-size: 0.94rem; }
       .logo-text span { font-size: 0.72rem; }
-
       .menu-toggle { display: inline-flex; }
-
       .nav-menu {
-        display: flex;
-        position: fixed;
-        top: 68px;
-        left: 0;
-        right: 0;
-        background: var(--maroon-dark);
-        border-bottom: 4px solid var(--gold);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 10px 16px 18px;
-        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
-        z-index: 1100;
-        max-height: calc(100vh - 68px);
-        overflow-y: auto;
-        opacity: 0;
-        transform: translateY(-10px);
-        visibility: hidden;
-        pointer-events: none;
+        display: flex; position: fixed; top: 68px; left: 0; right: 0;
+        background: var(--maroon-dark); border-bottom: 4px solid var(--gold);
+        flex-direction: column; align-items: stretch; gap: 0; padding: 10px 16px 18px;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35); z-index: 1100;
+        max-height: calc(100vh - 68px); overflow-y: auto;
+        opacity: 0; transform: translateY(-10px); visibility: hidden; pointer-events: none;
         transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
       }
-      .nav-menu.open {
-        opacity: 1;
-        transform: translateY(0);
-        visibility: visible;
-        pointer-events: auto;
-      }
+      .nav-menu.open { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
       .nav-menu > li { width: 100%; }
-      .nav-menu a {
-        display: block;
-        padding: 11px 8px;
-        font-size: 0.98rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      }
-      .nav-menu a.active {
-        border-bottom-color: var(--gold);
-        color: var(--gold);
-      }
-      .nav-socials {
-        justify-content: center;
-        padding: 14px 0 8px;
-        gap: 14px;
-      }
+      .nav-menu a { display: block; padding: 11px 8px; font-size: 0.98rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+      .nav-menu a.active { border-bottom-color: var(--gold); color: var(--gold); }
+      .nav-socials { justify-content: center; padding: 14px 0 8px; gap: 14px; }
       .nav-icon-btn { width: 38px; height: 38px; }
-      .nav-menu > li:last-child {
-        display: flex;
-        justify-content: center;
-        padding-top: 6px;
-      }
-      .lang-btn {
-        width: 100%;
-        max-width: 240px;
-        padding: 10px 16px;
-        font-size: 0.95rem;
-      }
-
+      .nav-menu > li:last-child { display: flex; justify-content: center; padding-top: 6px; }
+      .lang-btn { width: 100%; max-width: 240px; padding: 10px 16px; font-size: 0.95rem; }
       .cover-page { min-height: 56vh; padding: 36px 14px; }
       .hero-badge { width: 84px; height: 84px; }
       .btn-group { flex-direction: column; align-items: stretch; }
       .btn { width: 100%; text-align: center; }
-
-      .gallery-toolbar .map-link,
-      .info-box .map-link,
-      .social-links .social-btn { width: 100%; text-align: center; }
+      .gallery-toolbar .map-link, .info-box .map-link, .social-links .social-btn { width: 100%; text-align: center; }
       .fb-embed-wrap { padding: 8px; }
       .fb-embed-wrap iframe { height: 490px; }
       .two-col { grid-template-columns: 1fr; }
     }
 
-    /* Staggered Reveals & Hover Micro-Interactions (All Tabs + Home) */
     .tab-panel.active .section-title,
     .tab-panel.active .about-lead,
     .tab-panel.active .gallery-toolbar,
@@ -527,11 +485,7 @@
                   box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.28s ease;
     }
-    .card:hover, .leader-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 14px 28px rgba(66, 7, 14, 0.16);
-      border-top-color: var(--gold);
-    }
+    .card:hover, .leader-card:hover { transform: translateY(-7px); box-shadow: 0 14px 28px rgba(66, 7, 14, 0.16); border-top-color: var(--gold); }
     .stat-box:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25); }
     .notice-card:hover { transform: translateX(4px); box-shadow: 0 10px 22px rgba(66, 7, 14, 0.12); }
     .prefect-pill:hover { transform: translateY(-3px); background: #fff3d1; }
@@ -551,19 +505,9 @@
     @keyframes panelReveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes itemRise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes shimmerSweep { 0% { left: -100%; } 55%, 100% { left: 120%; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
   </style>
 </head>
 <body>
-
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <nav class="navbar" aria-label="Main Navigation">
@@ -575,11 +519,8 @@
       </div>
     </a>
 
-    <button type="button" class="menu-toggle" id="menuToggle"
-            aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
 
     <ul class="nav-menu" id="navMenu">
@@ -603,12 +544,10 @@
           <svg viewBox="0 0 24 24"><path d="M22.68 0H1.32A1.32 1.32 0 0 0 0 1.32v21.36A1.32 1.32 0 0 0 1.32 24h11.5v-9.3h-3.13v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.62h-3.11V24h6.1A1.32 1.32 0 0 0 24 22.68V1.32A1.32 1.32 0 0 0 22.68 0z"/></svg>
         </a>
       </li>
-
       <li><button class="lang-btn" id="langBtn" type="button">සිංහල</button></li>
     </ul>
   </nav>
 
-  <!-- Full-bleed Hero Banner -->
   <header id="home" class="cover-page anim-in">
     <img src="cover.jpg" alt="" class="cover-bg-img" onerror="this.remove()" />
     <div class="cover-content">
@@ -628,7 +567,6 @@
   </header>
 
   <main id="tabs" class="tab-shell">
-    <!-- Home Tab (Default on load) -->
     <div id="panel-home" class="tab-panel active">
       <div class="stats-strip">
         <div class="stat-box"><strong>160+</strong><span data-en="Years of Heritage" data-si="වසරක ඉතිහාසය">Years of Heritage</span></div>
@@ -636,7 +574,6 @@
         <div class="stat-box"><strong>2,200+</strong><span data-en="Students" data-si="සිසු සිසුවියන්">Students</span></div>
         <div class="stat-box"><strong>5</strong><span data-en="A/L Streams" data-si="උ.පෙළ විෂය ධාරා">A/L Streams</span></div>
       </div>
-
       <div class="cards">
         <div class="card"><h4 data-en="Administration" data-si="පරිපාලනය">Administration</h4><p data-en="Western Province — Kelaniya Education Zone, Mahara Division." data-si="බස්නාහිර පළාත — කැලණිය අධ්‍යාපන කලාපය, මහර අධ්‍යාපන කොට්ඨාසය."></p></div>
         <div class="card"><h4 data-en="Facilities & Sports" data-si="පහසුකම් සහ ක්‍රීඩා">Facilities &amp; Sports</h4><p data-en="Mahindodaya Technology Lab, modern swimming pool, and national/provincial achievements in swimming, karate, and chess." data-si="මහින්දෝදය තාක්ෂණ විද්‍යාගාරය, නවීන පිහිනුම් තටාකය සහ පිහිනුම්, කරාටේ, චෙස් ජයග්‍රහණ."></p></div>
@@ -644,60 +581,28 @@
       </div>
     </div>
 
-    <!-- About Tab -->
     <div id="panel-about" class="tab-panel">
-      <div class="section-title">
-        <h3 data-en="About Kirillawala Central College" data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලය පිළිබඳව">About Kirillawala Central College</h3>
-        <div class="underline"></div>
-      </div>
+      <div class="section-title"><h3 data-en="About Kirillawala Central College" data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලය පිළිබඳව">About Kirillawala Central College</h3><div class="underline"></div></div>
       <div class="about-lead">
         <p data-en="Kirillawala Central College is a leading co-educational school in Eldeniya, Kadawatha (Gampaha District) with over 160 years of history. Classes run from Grades 6 to 13 (G.C.E. A/L) for more than 2,200 students under the Kelaniya Education Zone and Mahara Division in the Western Province."
-           data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලය යනු ගම්පහ දිස්ත්‍රික්කයේ, කඩවත (ඇල්දෙණිය) ප්‍රදේශයේ පිහිටි වසර 160කට අධික දීර්ඝ ඉතිහාසයක් ඇති ප්‍රධාන පෙළේ මිශ්‍ර පාසලකි. 6 ශ්‍රේණියේ සිට 13 ශ්‍රේණිය (උසස් පෙළ) දක්වා පන්ති පැවැත්වෙන අතර සිසු සිසුවියන් 2,200කට අධික පිරිසක් මෙහි අධ්‍යාපනය ලබයි. බස්නාහිර පළාතේ, කැලණිය අධ්‍යාපන කලාපයට සහ මහර අධ්‍යාපන කොට්ඨාසයට අයත් වේ."></p>
+           data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලය යනු ගම්පහ දිස්ත්‍රික්කයේ, කඩවත (ඇල්දෙණිය) ප්‍රදේශයේ පිහිටි වසර 160කට අධික දීර්ඝ ඉතිහාසයක් ඇති මිශ්‍ර පාසලකි. 6 ශ්‍රේණියේ සිට 13 ශ්‍රේණිය (උසස් පෙළ) දක්වා පන්ති පැවැත්වෙන අතර සිසු සිසුවියන් 2,200කට අධික පිරිසක් මෙහි අධ්‍යාපනය ලබයි."></p>
       </div>
-
-      <div class="cards" style="margin-bottom: 22px;">
-        <div class="card">
-          <h4 data-en="Vision" data-si="දැක්ම">දැක්ම</h4>
-          <p data-en="To be a leader among quality schools in the Western Province."
-             data-si="බස්නාහිර පළාතේ ගුණාත්මක පාසල් අතර ප්‍රමුඛයා වීම.">
-            බස්නාහිර පළාතේ ගුණාත්මක පාසල් අතර ප්‍රමුඛයා වීම.
-          </p>
-        </div>
-
-        <div class="card">
-          <h4 data-en="Mission" data-si="මෙහෙවර">මෙහෙවර</h4>
-          <p data-en="To create the foundation to develop students' potential through a holistic curriculum and nurture an eco-friendly, values-driven future generation suited to a changing world."
-             data-si="පූර්ණ විෂය මාලාව තුළින් සිසු දරු දැරියන්ගේ විභව ශක්තීන් සංවර්ධනය කර වෙනස්වන ලෝකයට ගැළපෙන පරිසර හිතකාමී සාරධර්ම සපිරි මතු පරපුරක් බිහි කිරීමට පසුබිම සකසා දීම.">
-            පූර්ණ විෂය මාලාව තුළින් සිසු දරු දැරියන්ගේ විභව ශක්තීන් සංවර්ධනය කර වෙනස්වන ලෝකයට ගැළපෙන පරිසර හිතකාමී සාරධර්ම සපිරි මතු පරපුරක් බිහි කිරීමට පසුබිම සකසා දීම.
-          </p>
-        </div>
+      <div class="cards" style="margin-bottom:22px;">
+        <div class="card"><h4 data-en="Vision" data-si="දැක්ම">දැක්ම</h4><p data-en="To be a leader among quality schools in the Western Province." data-si="බස්නාහිර පළාතේ ගුණාත්මක පාසල් අතර ප්‍රමුඛයා වීම."></p></div>
+        <div class="card"><h4 data-en="Mission" data-si="මෙහෙවර">මෙහෙවර</h4><p data-en="To create the foundation to develop students' potential through a holistic curriculum and nurture an eco-friendly, values-driven future generation." data-si="පූර්ණ විෂය මාලාව තුළින් සිසු දරු දැරියන්ගේ විභව ශක්තීන් සංවර්ධනය කර සාරධර්ම සපිරි මතු පරපුරක් බිහි කිරීම."></p></div>
       </div>
-
-      <div class="cards">
-        <div class="card"><h4 data-en="A/L Streams & Tech Lab" data-si="උ.පෙළ විෂය ධාරා හා තාක්ෂණාගාරය">A/L Streams &amp; Tech Lab</h4><p data-en="Facilities for Science, Maths, Commerce, Arts, and Technology (Tech) streams, including a Mahindodaya Technology Laboratory." data-si="උසස් පෙළ සඳහා විද්‍යා, ගණිත, වාණිජ, කලා සහ තාක්ෂණවේදය (Technology) යන සියලුම විෂය ධාරාවන් සඳහා පහසුකම් ඇත (මහින්දෝදය තාක්ෂණ විද්‍යාගාර පහසුකම් සහිතයි)."></p></div>
-        <div class="card"><h4 data-en="Swimming Pool & Sports" data-si="පිහිනුම් තටාකය සහ ක්‍රීඩා">Swimming Pool &amp; Sports</h4><p data-en="Equipped with a modern swimming pool, achieving national and provincial honors in swimming, karate, chess, and more." data-si="පාසල සතුව නවීන පිහිනුම් තටාකයක් පවතින අතර පිහිනුම්, කරාටේ, චෙස් ඇතුළු ක්‍රීඩා රැසකින් ජාතික හා පළාත් මට්ටමේ ජයග්‍රහණ ලබා ඇත."></p></div>
-        <div class="card"><h4 data-en="Prefects, Media Unit & Societies" data-si="ශිෂ්‍ය නායක මණ්ඩලය, මාධ්‍ය ඒකකය හා සංගම්">Prefects, Media Unit &amp; Societies</h4><p data-en="Active Prefect Board, Kirillawala Central College Media Unit, and diverse co-curricular clubs." data-si="සක්‍රීය ශිෂ්‍ය නායක මණ්ඩලයක්, මාධ්‍ය ඒකකයක් (Kirillawala Central College Media Unit) මෙන්ම විවිධ විෂය සමගාමී සංගම් රැසක් ක්‍රියාත්මක වේ."></p></div>
-      </div>
-
       <div class="leader-card">
-        <img src="principal.jpg"
-             alt="Mr. L.P.K. Manathunga — Principal"
-             class="leader-photo"
-             onerror="this.style.display='none'" />
+        <img src="principal.jpg" alt="Mr. L.P.K. Manathunga — Principal" class="leader-photo" onerror="this.style.display='none'" />
         <span class="leader-role" data-en="Principal" data-si="විදුහල්පති">Principal</span>
         <h4 data-en="Mr. L.P.K. Manathunga" data-si="එල්.පී.කේ. මනතුංග මැතිතුමා">Mr. L.P.K. Manathunga</h4>
         <p data-en="Kirillawala Central College" data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලය"></p>
       </div>
     </div>
 
-    <!-- Grades & Streams Tab -->
     <div id="panel-streams" class="tab-panel">
-      <div class="section-title">
-        <h3 data-en="Grades 6–13 & G.C.E. A/L Streams" data-si="6–13 ශ්‍රේණි සහ අ.පො.ස. උ.පෙළ විෂය ධාරා">Grades 6–13 &amp; G.C.E. A/L Streams</h3>
-        <div class="underline"></div>
-      </div>
+      <div class="section-title"><h3 data-en="Grades 6–13 & G.C.E. A/L Streams" data-si="6–13 ශ්‍රේණි සහ අ.පො.ස. උ.පෙළ විෂය ධාරා">Grades 6–13 &amp; G.C.E. A/L Streams</h3><div class="underline"></div></div>
       <div class="cards">
-        <div class="card"><h4 data-en="Technology (Tech)" data-si="තාක්ෂණවේදය (Tech)">Technology (Tech)</h4><p data-en="ET, BST, ICT & Science for Technology with Mahindodaya Lab support." data-si="ET, BST, ICT සහ තාක්ෂණවේදය සඳහා විද්‍යාව (මහින්දෝදය විද්‍යාගාර පහසුකම්)."></p></div>
+        <div class="card"><h4 data-en="Technology (Tech)" data-si="තාක්ෂණවේදය (Tech)">Technology (Tech)</h4><p data-en="ET, BST, ICT & Science for Technology with Mahindodaya Lab support." data-si="ET, BST, ICT සහ තාක්ෂණවේදය සඳහා විද්‍යාව."></p></div>
         <div class="card"><h4 data-en="Biological Science (Bio)" data-si="ජීව විද්‍යා (Bio)">Biological Science (Bio)</h4><p data-en="Biology, Chemistry, and Physics." data-si="ජීව විද්‍යාව, රසායන විද්‍යාව සහ භෞතික විද්‍යාව."></p></div>
         <div class="card"><h4 data-en="Combined Mathematics (Maths)" data-si="සංයුක්ත ගණිතය (Maths)">Combined Mathematics (Maths)</h4><p data-en="Combined Maths, Physics, and Chemistry." data-si="සංයුක්ත ගණිතය, භෞතික විද්‍යාව සහ රසායන විද්‍යාව."></p></div>
         <div class="card"><h4 data-en="Commerce" data-si="වාණිජ (Commerce)">Commerce</h4><p data-en="Accounting, Business Studies, and Economics." data-si="ගිණුම්කරණය, ව්‍යාපාර අධ්‍යයනය සහ ආර්ථික විද්‍යාව."></p></div>
@@ -705,106 +610,62 @@
       </div>
     </div>
 
-    <!-- Gallery Tab -->
     <div id="panel-gallery" class="tab-panel">
-      <div class="section-title">
-        <h3 data-en="School Photo Gallery" data-si="පාසල් ඡායාරූප ගැලරිය">School Photo Gallery</h3>
-        <div class="underline"></div>
-      </div>
-
+      <div class="section-title"><h3 data-en="School Photo Gallery" data-si="පාසල් ඡායාරූප ගැලරිය">School Photo Gallery</h3><div class="underline"></div></div>
       <div class="gallery-toolbar">
-        <span data-en="Official Media Unit: Kirillawala Central College Media Unit"
-              data-si="නිල මාධ්‍ය ඒකකය: Kirillawala Central College Media Unit">Official Media Unit: Kirillawala Central College Media Unit</span>
-        <a class="map-link"
-           href="https://web.facebook.com/kirillawalacentralcollegemediaunit"
-           target="_blank" rel="noopener noreferrer"
-           data-en="Open Media Unit Facebook" data-si="Facebook පිටුවට යන්න">Open Media Unit Facebook</a>
+        <span data-en="Official Media Unit: Kirillawala Central College Media Unit" data-si="නිල මාධ්‍ය ඒකකය: Kirillawala Central College Media Unit">Official Media Unit: Kirillawala Central College Media Unit</span>
+        <a class="map-link" href="https://web.facebook.com/kirillawalacentralcollegemediaunit" target="_blank" rel="noopener noreferrer" data-en="Open Media Unit Facebook" data-si="Facebook පිටුවට යන්න">Open Media Unit Facebook</a>
       </div>
-
       <div class="info-box fb-embed-wrap">
-        <iframe
-          src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fweb.facebook.com%2Fkirillawalacentralcollegemediaunit&tabs=timeline&width=540&height=580&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
-          loading="lazy"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-          title="Kirillawala Central College Media Unit Facebook"></iframe>
+        <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fweb.facebook.com%2Fkirillawalacentralcollegemediaunit&tabs=timeline&width=540&height=580&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+                loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                title="Kirillawala Central College Media Unit Facebook"></iframe>
       </div>
     </div>
 
-    <!-- Albums Tab (Aura Sampreksha ට උඩින්) -->
     <div id="panel-albums" class="tab-panel">
       <div class="section-title">
         <h3 data-en="Photo Albums" data-si="ඡායාරූප ඇල්බම">Photo Albums</h3>
         <div class="underline"></div>
       </div>
+      <div class="event-list" id="albumAccordion">
+        <button type="button" class="event-row" data-panel="auraPanel" aria-expanded="false">
+          <span data-en="Aura'26 - Prefect Badging Ceremony" data-si="Aura'26 - ශිෂ්‍ය නායක නිල ලාංඡන ප්‍රදානෝත්සවය">Aura'26 - Prefect Badging Ceremony</span>
+          <span class="event-icon">+</span>
+        </button>
+        <div id="auraPanel" class="event-panel">
+          <p style="text-align:center; margin-bottom:10px;" data-en="Photo collection from Aura." data-si="Aura ඡායාරූප එකතුව.">Photo collection from Aura.</p>
+          <div class="album-grid" id="auraGrid"></div>
+        </div>
 
-      <div class="card" style="text-align:center; margin-bottom: 20px;">
-        <h4 data-en="Aura'26 - Prefect Badging Ceremony"
-            data-si="Aura'26 - ශිෂ්‍ය නායක නිල ලාංඡන ප්‍රදානෝත්සවය">
-          Aura'26 - Prefect Badging Ceremony
-        </h4>
-        <p data-en="Photo collection from Aura." data-si="Aura ඡායාරූප එකතුව.">
-          Photo collection from Aura.
-        </p>
-        <div class="album-grid" id="auraGrid"></div>
-      </div>
-
-      <div class="card" style="text-align:center;">
-        <h4 data-en="Sampreksha" data-si="සම්ප්‍රේක්ෂා">සම්ප්‍රේක්ෂා</h4>
-        <p style="margin-bottom: 14px;"
-           data-en="Official photo albums of Kirillawala Central College."
-           data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.">
-          කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.
-        </p>
-        <div class="album-grid" id="samprekshaGrid"></div>
+        <button type="button" class="event-row" data-panel="samprekshaPanel" aria-expanded="false">
+          <span data-en="Sampreskha" data-si="සම්ප්‍රේක්ෂා">සම්ප්‍රේක්ෂා</span>
+          <span class="event-icon">+</span>
+        </button>
+        <div id="samprekshaPanel" class="event-panel">
+          <p style="text-align:center; margin-bottom:10px;" data-en="Official photo albums of Kirillawala Central College." data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.">කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.</p>
+          <div class="album-grid" id="samprekshaGrid"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Applications Tab -->
     <div id="panel-applications" class="tab-panel">
-      <div class="section-title">
-        <h3 data-en="Admission & Stream Applications" data-si="ඇතුළත් කිරීම් සහ විෂය ධාරා අයදුම්පත්">Admission &amp; Stream Applications</h3>
-        <div class="underline"></div>
-      </div>
+      <div class="section-title"><h3 data-en="Admission & Stream Applications" data-si="ඇතුළත් කිරීම් සහ විෂය ධාරා අයදුම්පත්">Admission &amp; Stream Applications</h3><div class="underline"></div></div>
       <div class="info-box">
         <h4 data-en="How to Obtain Applications" data-si="අයදුම්පත් ලබාගන්නා ආකාරය">අයදුම්පත් ලබාගන්නා ආකාරය</h4>
         <ul class="checklist">
-          <li data-en="Directly from the school: Visit the college office in Eldeniya, Kadawatha on school days from 8:00 AM to 1:30 PM to obtain application forms and details for the relevant grade."
-              data-si="සෘජුවම පාසලෙන්. පාසල් දිනවල පෙ.ව. 8.00 සිට ප.ව. 1.30 දක්වා ඇල්දෙණිය, කඩවත පිහිටි විද්‍යාලයීය කාර්යාලයට පැමිණ අදාළ ශ්‍රේණියට අයත් අයදුම්පත් ආකෘති සහ විස්තර ලබාගත හැකිය.">
-            සෘජුවම පාසලෙන්. පාසල් දිනවල පෙ.ව. 8.00 සිට ප.ව. 1.30 දක්වා ඇල්දෙණිය, කඩවත පිහිටි විද්‍යාලයීය කාර්යාලයට පැමිණ අදාළ ශ්‍රේණියට අයත් අයදුම්පත් ආකෘති සහ විස්තර ලබාගත හැකිය.
-          </li>
-          <li data-en="Telephone inquiries: Call 0112 972 506 in advance to confirm whether vacancies are available and the dates applications are accepted."
-              data-si="දුරකථන විමසීම්. දැනට පුරප්පාඩු තිබේද යන්න සහ අයදුම්පත් භාරගන්නා දිනයන් පිළිබඳව 0112 972 506 අංකයට ඇමතීමෙන් කල්තියා තහවුරු කර ගත හැකිය.">
-            දුරකථන විමසීම්. දැනට පුරප්පාඩු තිබේද යන්න සහ අයදුම්පත් භාරගන්නා දිනයන් පිළිබඳව 0112 972 506 අංකයට ඇමතීමෙන් කල්තියා තහවුරු කර ගත හැකිය.
-          </li>
-          <li data-en="Online announcements: Official notices on new admissions for G.C.E. A/L and Grade 6, along with Google Drive application links, are published on the college's official Facebook pages."
-              data-si="මාර්ගගත දැනුම්දීම්. උසස් පෙළ සහ 6 ශ්‍රේණියේ නව බඳවා ගැනීම් පිළිබඳ නිල නිවේදන සහ Google Drive අයදුම්පත් සබැඳි (Links) පාසලේ නිල ෆේස්බුක් පිටුවල පළ කෙරේ.">
-            මාර්ගගත දැනුම්දීම්. උසස් පෙළ සහ 6 ශ්‍රේණියේ නව බඳවා ගැනීම් පිළිබඳ නිල නිවේදන සහ Google Drive අයදුම්පත් සබැඳි (Links) පාසලේ නිල ෆේස්බුක් පිටුවල පළ කෙරේ.
-          </li>
+          <li data-en="Directly from the school: Visit the college office in Eldeniya, Kadawatha on school days from 8:00 AM to 1:30 PM." data-si="සෘජුවම පාසලෙන්. පාසල් දිනවල පෙ.ව. 8.00 සිට ප.ව. 1.30 දක්වා විද්‍යාලයීය කාර්යාලයට පැමිණෙන්න."></li>
+          <li data-en="Telephone inquiries: Call 0112 972 506 in advance to confirm vacancies and dates." data-si="දුරකථන විමසීම්: 0112 972 506 අංකයට අමතන්න."></li>
+          <li data-en="Online announcements: Official notices are published on the college Facebook page." data-si="මාර්ගගත දැනුම්දීම්: නිල Facebook පිටුවේ පළ කෙරේ."></li>
         </ul>
       </div>
     </div>
 
-    <!-- Notices Tab -->
     <div id="panel-notices" class="tab-panel">
-      <div class="section-title">
-        <h3 data-en="School Notices" data-si="පාසල් දැන්වීම්">School Notices</h3>
-        <div class="underline"></div>
-      </div>
-
+      <div class="section-title"><h3 data-en="School Notices" data-si="පාසල් දැන්වීම්">School Notices</h3><div class="underline"></div></div>
       <div class="notice-card">
-        <strong data-en="SIGNING IN 2026/27 – SENIOR PREFECT HEAD BOARD ✨"
-                data-si="2026/27 ජ්‍යෙෂ්ඨ ශිෂ්‍ය නායක ප්‍රධාන මණ්ඩලය ✨">
-          SIGNING IN 2026/27 – SENIOR PREFECT HEAD BOARD ✨
-        </strong>
-        <img src="prefect-board-2026-27.jpg"
-             alt="Signing In 2026/27 Senior Prefect Head Board"
-             class="notice-poster"
-             onclick="openLightbox(this.src)"
-             onerror="this.style.display='none'" />
-        <p data-en="A new chapter of leadership, responsibility and excellence begins! ❤️💛 Introducing our newly appointed Senior Prefect Head Board for 2026/27. May this journey be filled with dedication, confidence, teamwork and remarkable achievements."
-           data-si="නායකත්වයේ, වගකීමේ සහ විශිෂ්ටත්වයේ නව පරිච්ඡේදයක් ඇරඹේ! ❤️💛 2026/27 වර්ෂය සඳහා පත් වූ නව ජ්‍යෙෂ්ඨ ශිෂ්‍ය නායක ප්‍රධාන මණ්ඩලය හඳුන්වා දෙමු. මෙම ගමන කැපවීමෙන්, ආත්ම විශ්වාසයෙන්, කණ්ඩායම් හැඟීමෙන් සහ විශිෂ්ට ජයග්‍රහණවලින් පිරේවා.">
-          A new chapter of leadership, responsibility and excellence begins! ❤️💛 Introducing our newly appointed Senior Prefect Head Board for 2026/27. May this journey be filled with dedication, confidence, teamwork and remarkable achievements.
-        </p>
+        <strong data-en="SIGNING IN 2026/27 – SENIOR PREFECT HEAD BOARD ✨" data-si="2026/27 ජ්‍යෙෂ්ඨ ශිෂ්‍ය නායක ප්‍රධාන මණ්ඩලය ✨">SIGNING IN 2026/27 – SENIOR PREFECT HEAD BOARD ✨</strong>
+        <img src="prefect-board-2026-27.jpg" alt="Signing In 2026/27 Senior Prefect Head Board" class="notice-poster" onclick="openLightbox(this.src)" onerror="this.style.display='none'" />
         <div class="prefect-grid">
           <div class="prefect-pill"><span>Head Prefect</span>Sadew Rashmika</div>
           <div class="prefect-pill"><span>Head Prefect</span>Shamindi Jayamila</div>
@@ -814,21 +675,9 @@
           <div class="prefect-pill"><span>D. Head Prefect</span>Sathini Lasasna</div>
         </div>
       </div>
-
       <div class="notice-card">
-        <strong data-en="SIGNING IN 2026/27 – SPORTS CAPTAINS ✨"
-                data-si="2026/27 ක්‍රීඩා නායක නායිකාවන් ✨">
-          SIGNING IN 2026/27 – SPORTS CAPTAINS ✨
-        </strong>
-        <img src="sports-captains-2026-27.jpg"
-             alt="Signing In 2026/27 Sport Captains"
-             class="notice-poster"
-             onclick="openLightbox(this.src)"
-             onerror="this.style.display='none'" />
-        <p data-en="A new journey of leadership, teamwork and sporting excellence begins! ❤️💛 Introducing our newly appointed Sports Captains for 2026/27. May this year be filled with determination, discipline, sportsmanship and outstanding achievements."
-           data-si="නායකත්වයේ, කණ්ඩායම් හැඟීමේ සහ ක්‍රීඩා විශිෂ්ටත්වයේ නව ගමනක් ඇරඹේ! ❤️💛 2026/27 වර්ෂය සඳහා පත් වූ නව ක්‍රීඩා නායක නායිකාවන් හඳුන්වා දෙමු. මෙම වසර අධිෂ්ඨානයෙන්, විනයෙන්, ක්‍රීඩාශීලීත්වයෙන් සහ කැපී පෙනෙන ජයග්‍රහණවලින් පිරේවා.">
-          A new journey of leadership, teamwork and sporting excellence begins! ❤️💛 Introducing our newly appointed Sports Captains for 2026/27. May this year be filled with determination, discipline, sportsmanship and outstanding achievements.
-        </p>
+        <strong data-en="SIGNING IN 2026/27 – SPORTS CAPTAINS ✨" data-si="2026/27 ක්‍රීඩා නායක නායිකාවන් ✨">SIGNING IN 2026/27 – SPORTS CAPTAINS ✨</strong>
+        <img src="sports-captains-2026-27.jpg" alt="Signing In 2026/27 Sport Captains" class="notice-poster" onclick="openLightbox(this.src)" onerror="this.style.display='none'" />
         <div class="prefect-grid">
           <div class="prefect-pill"><span>Sport Captain</span>Bhushitha Uddipana</div>
           <div class="prefect-pill"><span>Sport Captain</span>Eshana Saheli</div>
@@ -836,88 +685,36 @@
           <div class="prefect-pill"><span>Deputy Sport Captain</span>Malshi Umeshika</div>
         </div>
       </div>
-
-      <div class="notice-card">
-        <strong data-en="✨ Signing Off – 2025/26 Senior Prefect Board ✨"
-                data-si="✨ සමුගැනීම – 2025/26 ජ්‍යෙෂ්ඨ ශිෂ්‍ය නායක මණ්ඩලය ✨">
-          ✨ Signing Off – 2025/26 Senior Prefect Board ✨
-        </strong>
-        <img src="signing-off-2025-26.jpg"
-             alt="Signing Off 2025/26 Senior Prefect Board"
-             class="notice-poster"
-             onclick="openLightbox(this.src)"
-             onerror="this.style.display='none'" />
-        <p data-en="Every journey has a beautiful story, and this one will always be remembered. A heartfelt thank you to all our Senior Prefects for your dedication, commitment, teamwork, and outstanding leadership. Your valuable contributions have made a lasting difference to our school. As you turn a new page in your journey, may your future be filled with success, happiness, and countless achievements. Once a Prefect, Always a Leader! ❤️ Good luck! Good bye!"
-           data-si="සෑම ගමනකටම ලස්සන කතාවක් තියෙනවා, මේ ගමන හැමදාම මතකයේ රැඳෙයි. ඔබගේ කැපවීම, අධිෂ්ඨානය, කණ්ඩායම් හැඟීම සහ විශිෂ්ට නායකත්වය වෙනුවෙන් ජ්‍යෙෂ්ඨ ශිෂ්‍ය නායක මණ්ඩලයේ සැමට හද පිරි ස්තූතිය. වරක් ශිෂ්‍ය නායකයෙක් නම්, හැමදාම නායකයෙක්! ❤️ සුබ පැතුම්! සමුගනිමු!">
-          Every journey has a beautiful story, and this one will always be remembered. A heartfelt thank you to all our Senior Prefects for your dedication, commitment, teamwork, and outstanding leadership. Your valuable contributions have made a lasting difference to our school. As you turn a new page in your journey, may your future be filled with success, happiness, and countless achievements. Once a Prefect, Always a Leader! ❤️ Good luck! Good bye!
-        </p>
-      </div>
     </div>
 
-    <!-- Contact & Map Tab -->
     <div id="panel-contact" class="tab-panel">
-      <div class="section-title">
-        <h3 data-en="Contact & Location" data-si="සම්බන්ධතා සහ ස්ථානය">Contact &amp; Location</h3>
-        <div class="underline"></div>
-      </div>
+      <div class="section-title"><h3 data-en="Contact & Location" data-si="සම්බන්ධතා සහ ස්ථානය">Contact &amp; Location</h3><div class="underline"></div></div>
       <div class="two-col">
         <div class="info-box">
           <h4 data-en="School Details" data-si="විද්‍යාලයේ තොරතුරු">School Details</h4>
-          <div class="info-item">
-            <span class="info-label" data-en="Address" data-si="ලිපිනය">Address</span>
-            <span data-en="Kandy–Colombo Road, Eldeniya, Kadawatha"
-                  data-si="මහනුවර–කොළඹ මාර්ගය, ඇල්දෙණිය, කඩවත">
-              Kandy–Colombo Road, Eldeniya, Kadawatha
-            </span>
-          </div>
-          <div class="info-item">
-            <span class="info-label" data-en="Telephone" data-si="දුරකථන">Telephone</span>
-            +94 112 972 506
-          </div>
-          <div class="info-item">
-            <span class="info-label" data-en="Hours" data-si="කාර්යාල වේලාවන්">Hours</span>
-            <span data-en="Mon–Fri, 7:30 AM – 1:30 PM"
-                  data-si="සඳුදා–සිකුරාදා, පෙ.ව. 7:30 – ප.ව. 1:30">
-              Mon–Fri, 7:30 AM – 1:30 PM
-            </span>
-          </div>
-          <a class="map-link"
-             href="https://www.google.com/maps/search/?api=1&query=Kirillawala+Central+College"
-             target="_blank" rel="noopener noreferrer"
-             data-en="Open in Google Maps" data-si="Google Maps හි විවෘත කරන්න">Open in Google Maps</a>
-
-          <div class="social-links">
-            <a class="social-btn" href="https://whatsapp.com/channel/0029VakHZmXFMqrTHUabGS1b" target="_blank" rel="noopener noreferrer" data-en="WhatsApp Channel" data-si="WhatsApp චැනලය">WhatsApp Channel</a>
-            <a class="social-btn" href="https://www.youtube.com/@KIRILLAWALACENTRALCOLLEGEDIGIT" target="_blank" rel="noopener noreferrer" data-en="YouTube" data-si="YouTube">YouTube</a>
-            <a class="social-btn" href="https://web.facebook.com/kirillawalacentralcollegemediaunit" target="_blank" rel="noopener noreferrer" data-en="Facebook" data-si="Facebook">Facebook</a>
-          </div>
+          <div class="info-item"><span class="info-label" data-en="Address" data-si="ලිපිනය">Address</span><span>Kandy–Colombo Road, Eldeniya, Kadawatha</span></div>
+          <div class="info-item"><span class="info-label" data-en="Telephone" data-si="දුරකථන">Telephone</span>+94 112 972 506</div>
+          <div class="info-item"><span class="info-label" data-en="Hours" data-si="කාර්යාල වේලාවන්">Hours</span>Mon–Fri, 7:30 AM – 1:30 PM</div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kirillawala+Central+College" target="_blank" rel="noopener noreferrer" data-en="Open in Google Maps" data-si="Google Maps හි විවෘත කරන්න">Open in Google Maps</a>
         </div>
         <div class="info-box">
           <h4 data-en="Map" data-si="සිතියම">Map</h4>
-          <iframe
-            src="https://www.google.com/maps?q=Kirillawala+Central+College&output=embed"
-            style="width:100%; height:300px; border:0; border-radius:8px;"
-            loading="lazy"
-            title="Kirillawala Central College Map"></iframe>
+          <iframe src="https://www.google.com/maps?q=Kirillawala+Central+College&output=embed" style="width:100%; height:300px; border:0; border-radius:8px;" loading="lazy" title="Kirillawala Central College Map"></iframe>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Suggestions & Feedback (Bottom of Page) -->
   <section class="tab-shell feedback-shell" aria-label="Suggestions and Feedback">
-    <div class="form-box" style="max-width: 720px; margin: 0 auto;">
+    <div class="form-box" style="max-width:720px; margin:0 auto;">
       <h4 data-en="Suggestions & Feedback" data-si="යෝජනා හා අදහස්">යෝජනා හා අදහස්</h4>
       <form id="feedbackForm">
         <label for="fbName" data-en="Your Name (Optional)" data-si="ඔබගේ නම (අත්‍යවශ්‍ය නොවේ)">ඔබගේ නම (අත්‍යවශ්‍ය නොවේ)</label>
         <input type="text" id="fbName" />
-
         <label for="fbEmailOrPhone" data-en="Email or Phone (Optional)" data-si="ඊමේල් හෝ දුරකථන අංකය (අත්‍යවශ්‍ය නොවේ)">ඊමේල් හෝ දුරකථන අංකය (අත්‍යවශ්‍ය නොවේ)</label>
         <input type="text" id="fbEmailOrPhone" />
-
         <label for="fbMessage" data-en="Your Suggestions & Ideas" data-si="ඔබගේ යෝජනා හා අදහස්">ඔබගේ යෝජනා හා අදහස්</label>
         <textarea id="fbMessage" rows="4" required></textarea>
-
         <button type="submit" class="submit-btn" data-en="Send Feedback" data-si="අදහස් යොමු කරන්න">අදහස් යොමු කරන්න</button>
       </form>
       <p id="fbStatusMsg"></p>
@@ -931,16 +728,8 @@
 
   <footer>
     <div class="footer-brand">
-      <strong data-en="Kirillawala Central College"
-              data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලය">
-        Kirillawala Central College
-      </strong>
+      <strong data-en="Kirillawala Central College" data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලය">Kirillawala Central College</strong>
       <span class="footer-motto">විද්‍යා දදාති විනයං</span>
-    </div>
-    <div class="footer-socials">
-      <a href="https://whatsapp.com/channel/0029VakHZmXFMqrTHUabGS1b" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a href="https://www.youtube.com/@KIRILLAWALACENTRALCOLLEGEDIGIT" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="https://web.facebook.com/kirillawalacentralcollegemediaunit" target="_blank" rel="noopener noreferrer">Facebook</a>
     </div>
     <p class="footer-credit">© 2027 Kirillawala Central College • Developed by Sanidu Santhusha</p>
   </footer>
@@ -955,7 +744,6 @@
       const scrollProgress = document.getElementById("scrollProgress");
       const menuToggle = document.getElementById("menuToggle");
       const navMenu = document.getElementById("navMenu");
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function closeMenu() {
         if (navMenu) navMenu.classList.remove("open");
@@ -964,7 +752,6 @@
           menuToggle.setAttribute("aria-expanded", "false");
         }
       }
-
       if (menuToggle) {
         menuToggle.addEventListener("click", function () {
           const isOpen = navMenu ? navMenu.classList.toggle("open") : false;
@@ -973,60 +760,14 @@
         });
       }
 
-      function replayCoverAnimation() {
-        if (!coverPage || prefersReducedMotion) return;
-        coverPage.classList.remove("anim-in");
-        void coverPage.offsetWidth;
-        coverPage.classList.add("anim-in");
-      }
-
-      function applyStagger(panel) {
-        if (!panel) return;
-        const targets = panel.querySelectorAll(
-          ".section-title, .about-lead, .gallery-toolbar, .two-col, .card, .leader-card, .stat-box, .notice-card, .prefect-pill, .info-box, .checklist li"
-        );
-        targets.forEach(function (el, index) {
-          el.style.animation = "none";
-          void el.offsetWidth;
-          el.style.setProperty("--delay", (prefersReducedMotion ? 0 : Math.min(index * 50, 360)) + "ms");
-          el.style.animation = "";
-        });
-      }
-
       function openTab(tabId, shouldScroll) {
         const panel = document.getElementById(tabId);
         if (!panel) return;
-
-        navLinks.forEach(function (a) {
-          a.classList.toggle("active", a.getAttribute("data-open-tab") === tabId);
-        });
-
-        tabPanels.forEach(function (p) {
-          p.classList.toggle("active", p.id === tabId);
-        });
-
-        if (coverPage) {
-          const isHome = tabId === "panel-home";
-          coverPage.style.display = isHome ? "flex" : "none";
-          if (isHome) replayCoverAnimation();
-        }
-
-        applyStagger(panel);
+        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-open-tab") === tabId); });
+        tabPanels.forEach(function (p) { p.classList.toggle("active", p.id === tabId); });
+        if (coverPage) coverPage.style.display = tabId === "panel-home" ? "flex" : "none";
         closeMenu();
-
-        if (shouldScroll) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }
-
-      function repaintAlbums() {
-        ["auraGrid", "samprekshaGrid"].forEach(function (id) {
-          const grid = document.getElementById(id);
-          if (!grid) return;
-          grid.style.display = "none";
-          void grid.offsetHeight;
-          grid.style.display = "grid";
-        });
+        if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function applyLanguage() {
@@ -1036,15 +777,8 @@
           const text = isSinhala ? el.getAttribute("data-si") : el.getAttribute("data-en");
           if (text) el.textContent = text;
         });
-        repaintAlbums();
       }
-
-      if (langBtn) {
-        langBtn.addEventListener("click", function () {
-          isSinhala = !isSinhala;
-          applyLanguage();
-        });
-      }
+      if (langBtn) langBtn.addEventListener("click", function () { isSinhala = !isSinhala; applyLanguage(); });
 
       document.addEventListener("click", function (e) {
         const trigger = e.target && e.target.closest ? e.target.closest("[data-open-tab]") : null;
@@ -1055,68 +789,75 @@
         openTab(tabId, true);
       }, true);
 
-      window.addEventListener("resize", function () {
-        if (window.innerWidth > 768) closeMenu();
-        updateScrollProgress();
-      });
-
       function updateScrollProgress() {
         if (!scrollProgress) return;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
         scrollProgress.style.width = pct + "%";
       }
-
       window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
       const lightbox = document.getElementById("albumLightbox");
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxClose = document.getElementById("lightboxClose");
-
       window.openLightbox = function (src) {
         if (!lightbox || !lightboxImg || !src) return;
         lightboxImg.src = src;
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
       };
-
       function closeLightbox() {
         if (!lightbox || !lightboxImg) return;
         lightbox.classList.remove("open");
         lightbox.setAttribute("aria-hidden", "true");
         lightboxImg.src = "";
       }
-
       if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-      if (lightbox) {
-        lightbox.addEventListener("click", function (e) {
-          if (e.target === lightbox) closeLightbox();
-        });
-      }
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeLightbox();
-      });
+      if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
 
-      function buildAlbumGrid(gridId, folder, prefix, count, ext) {
+      function buildAlbumGrid(gridId, folder, prefix, count, ext, start) {
         const grid = document.getElementById(gridId);
         if (!grid) return;
         grid.innerHTML = "";
-        for (let i = 1; i <= count; i++) {
+        const firstIndex = start || 1;
+        for (let i = firstIndex; i <= count; i++) {
           const img = document.createElement("img");
           const file = prefix + "%20(" + i + ")" + ext;
           img.src = folder ? encodeURIComponent(folder) + "/" + file : file;
           img.alt = prefix + " Photo " + i;
           img.className = "album-thumb";
-          img.loading = "eager";
-          img.addEventListener("click", function () {
-            window.openLightbox(img.src);
-          });
+          img.loading = "lazy";
+          img.addEventListener("click", function () { window.openLightbox(img.src); });
           grid.appendChild(img);
         }
       }
 
-buildAlbumGrid("auraGrid", "", "Aura", 17, ".jpg", 1);
-buildAlbumGrid("samprekshaGrid", "", "Sampreskha", 23, ".jpg", 12);
+      document.querySelectorAll(".event-row").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const panelId = btn.getAttribute("data-panel");
+          const panel = document.getElementById(panelId);
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+
+          document.querySelectorAll(".event-row").forEach(function (b) {
+            b.setAttribute("aria-expanded", "false");
+            const icon = b.querySelector(".event-icon");
+            if (icon) icon.textContent = "+";
+          });
+          document.querySelectorAll(".event-panel").forEach(function (p) { p.classList.remove("open"); });
+
+          if (!isOpen && panel) {
+            btn.setAttribute("aria-expanded", "true");
+            const icon = btn.querySelector(".event-icon");
+            if (icon) icon.textContent = "−";
+            panel.classList.add("open");
+          }
+        });
+      });
+
+      buildAlbumGrid("auraGrid", "", "Aura", 17, ".jpg", 1);
+      buildAlbumGrid("samprekshaGrid", "", "Sampreskha", 23, ".jpg", 12);
+
       const fbForm = document.getElementById("feedbackForm");
       const fbStatusMsg = document.getElementById("fbStatusMsg");
       if (fbForm) {
@@ -1132,7 +873,6 @@ buildAlbumGrid("samprekshaGrid", "", "Sampreskha", 23, ".jpg", 12);
       }
 
       applyLanguage();
-      applyStagger(document.querySelector(".tab-panel.active"));
       updateScrollProgress();
     })();
   </script>
