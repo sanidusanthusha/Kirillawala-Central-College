@@ -234,6 +234,66 @@
     .card h4 { color: var(--maroon-dark); font-size: 1.15rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.94rem; }
 
+    /* Album Filter Pills & Accordion Rows */
+    .album-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+    .album-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--maroon-dark);
+      background: transparent;
+      color: var(--maroon-dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .album-pill:hover { transform: translateY(-1px); }
+    .album-pill.active {
+      background: var(--maroon-dark);
+      color: var(--gold);
+    }
+    .event-list { display: flex; flex-direction: column; gap: 12px; }
+    .event-item { display: flex; flex-direction: column; }
+    .event-item.hidden { display: none; }
+    .event-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--maroon);
+      background: var(--white);
+      color: var(--maroon-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .event-row:hover { transform: translateY(-1px); }
+    .event-row[aria-expanded="true"] {
+      background: var(--maroon-dark);
+      color: var(--gold);
+    }
+    .event-icon { font-size: 1.25rem; line-height: 1; font-weight: 800; }
+    .event-panel {
+      display: none;
+      background: var(--white);
+      border: 1px solid rgba(107, 15, 26, 0.2);
+      border-top: 4px solid var(--gold);
+      border-radius: 0 0 12px 12px;
+      padding: 18px;
+      margin-top: -6px;
+      text-align: center;
+    }
+    .event-panel.open { display: block; }
+
     /* Album Grid */
     #auraGrid, #samprekshaGrid, .album-grid {
       display: grid;
@@ -246,7 +306,7 @@
       aspect-ratio: 4 / 3;
       object-fit: cover;
       border-radius: 8px;
-      border: 2px solid var(--gold, #f4b400);
+      border: 2px solid var(--gold);
       cursor: pointer;
       display: block;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -255,41 +315,6 @@
       transform: scale(1.03);
       box-shadow: 0 8px 18px rgba(66, 7, 14, 0.22);
     }
-
-    /* Event Accordion Rows */
-    .event-list { display: flex; flex-direction: column; gap: 12px; }
-    .event-row {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1.5px solid var(--maroon, #6b0f1a);
-      background: var(--white, #ffffff);
-      color: var(--maroon-dark, #42070e);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-    .event-row:hover { transform: translateY(-1px); }
-    .event-row[aria-expanded="true"] {
-      background: var(--maroon-dark, #42070e);
-      color: var(--gold, #f4b400);
-    }
-    .event-icon { font-size: 1.25rem; line-height: 1; font-weight: 800; }
-    .event-panel {
-      display: none;
-      background: var(--white, #ffffff);
-      border: 1px solid rgba(107, 15, 26, 0.2);
-      border-top: 4px solid var(--gold, #f4b400);
-      border-radius: 0 0 12px 12px;
-      padding: 18px;
-      margin-top: -6px;
-    }
-    .event-panel.open { display: block; }
 
     /* Leadership Card */
     .leader-card {
@@ -623,28 +648,46 @@
       </div>
     </div>
 
+    <!-- Albums Tab (Filter Pills + Accordion Rows) -->
     <div id="panel-albums" class="tab-panel">
       <div class="section-title">
         <h3 data-en="Photo Albums" data-si="ඡායාරූප ඇල්බම">Photo Albums</h3>
         <div class="underline"></div>
       </div>
+
+      <div class="album-nav" id="albumNav" role="tablist" aria-label="Album filter">
+        <button type="button" class="album-pill active" data-target="all" data-en="All" data-si="සියල්ල">All</button>
+        <button type="button" class="album-pill" data-target="auraSection">Aura'26</button>
+        <button type="button" class="album-pill" data-target="samprekshaSection" data-en="Sampreskha" data-si="සම්ප්‍රේක්ෂා">Sampreskha</button>
+      </div>
+
       <div class="event-list" id="albumAccordion">
-        <button type="button" class="event-row" data-panel="auraPanel" aria-expanded="false">
-          <span data-en="Aura'26 - Prefect Badging Ceremony" data-si="Aura'26 - ශිෂ්‍ය නායක නිල ලාංඡන ප්‍රදානෝත්සවය">Aura'26 - Prefect Badging Ceremony</span>
-          <span class="event-icon">+</span>
-        </button>
-        <div id="auraPanel" class="event-panel">
-          <p style="text-align:center; margin-bottom:10px;" data-en="Photo collection from Aura." data-si="Aura ඡායාරූප එකතුව.">Photo collection from Aura.</p>
-          <div class="album-grid" id="auraGrid"></div>
+        <div class="event-item" id="auraSection">
+          <button type="button" class="event-row" data-panel="auraPanel" aria-expanded="false">
+            <span data-en="Aura'26 - Prefect Badging Ceremony" data-si="Aura'26 - ශිෂ්‍ය නායක නිල ලාංඡන ප්‍රදානෝත්සවය">
+              Aura'26 - Prefect Badging Ceremony
+            </span>
+            <span class="event-icon">+</span>
+          </button>
+          <div id="auraPanel" class="event-panel">
+            <p style="margin-bottom:10px;" data-en="Photo collection from Aura." data-si="Aura ඡායාරූප එකතුව.">
+              Photo collection from Aura.
+            </p>
+            <div class="album-grid" id="auraGrid"></div>
+          </div>
         </div>
 
-        <button type="button" class="event-row" data-panel="samprekshaPanel" aria-expanded="false">
-          <span data-en="Sampreskha" data-si="සම්ප්‍රේක්ෂා">සම්ප්‍රේක්ෂා</span>
-          <span class="event-icon">+</span>
-        </button>
-        <div id="samprekshaPanel" class="event-panel">
-          <p style="text-align:center; margin-bottom:10px;" data-en="Official photo albums of Kirillawala Central College." data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.">කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.</p>
-          <div class="album-grid" id="samprekshaGrid"></div>
+        <div class="event-item" id="samprekshaSection">
+          <button type="button" class="event-row" data-panel="samprekshaPanel" aria-expanded="false">
+            <span data-en="Sampreskha" data-si="සම්ප්‍රේක්ෂා">සම්ප්‍රේක්ෂා</span>
+            <span class="event-icon">+</span>
+          </button>
+          <div id="samprekshaPanel" class="event-panel">
+            <p style="margin-bottom:10px;" data-en="Official photo albums of Kirillawala Central College." data-si="කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.">
+              කිරිල්ලවල මධ්‍ය මහා විද්‍යාලයේ නිල ඡායාරූප ඇල්බම.
+            </p>
+            <div class="album-grid" id="samprekshaGrid"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -744,6 +787,7 @@
       const scrollProgress = document.getElementById("scrollProgress");
       const menuToggle = document.getElementById("menuToggle");
       const navMenu = document.getElementById("navMenu");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function closeMenu() {
         if (navMenu) navMenu.classList.remove("open");
@@ -760,12 +804,26 @@
         });
       }
 
+      function applyStagger(panel) {
+        if (!panel) return;
+        const targets = panel.querySelectorAll(
+          ".section-title, .about-lead, .gallery-toolbar, .two-col, .card, .leader-card, .stat-box, .notice-card, .prefect-pill, .info-box, .checklist li"
+        );
+        targets.forEach(function (el, index) {
+          el.style.animation = "none";
+          void el.offsetWidth;
+          el.style.setProperty("--delay", (prefersReducedMotion ? 0 : Math.min(index * 50, 360)) + "ms");
+          el.style.animation = "";
+        });
+      }
+
       function openTab(tabId, shouldScroll) {
         const panel = document.getElementById(tabId);
         if (!panel) return;
         navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-open-tab") === tabId); });
         tabPanels.forEach(function (p) { p.classList.toggle("active", p.id === tabId); });
         if (coverPage) coverPage.style.display = tabId === "panel-home" ? "flex" : "none";
+        applyStagger(panel);
         closeMenu();
         if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -833,25 +891,38 @@
         }
       }
 
+      function setAccordionState(btn, panelId, open) {
+        const panel = document.getElementById(panelId);
+        if (!btn || !panel) return;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        const icon = btn.querySelector(".event-icon");
+        if (icon) icon.textContent = open ? "−" : "+";
+        panel.classList.toggle("open", open);
+      }
+
       document.querySelectorAll(".event-row").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const panelId = btn.getAttribute("data-panel");
-          const panel = document.getElementById(panelId);
           const isOpen = btn.getAttribute("aria-expanded") === "true";
-
           document.querySelectorAll(".event-row").forEach(function (b) {
-            b.setAttribute("aria-expanded", "false");
-            const icon = b.querySelector(".event-icon");
-            if (icon) icon.textContent = "+";
+            setAccordionState(b, b.getAttribute("data-panel"), false);
           });
-          document.querySelectorAll(".event-panel").forEach(function (p) { p.classList.remove("open"); });
+          if (!isOpen) setAccordionState(btn, panelId, true);
+        });
+      });
 
-          if (!isOpen && panel) {
-            btn.setAttribute("aria-expanded", "true");
-            const icon = btn.querySelector(".event-icon");
-            if (icon) icon.textContent = "−";
-            panel.classList.add("open");
-          }
+      document.querySelectorAll("#albumNav .album-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          const target = pill.getAttribute("data-target");
+          document.querySelectorAll("#albumNav .album-pill").forEach(function (p) {
+            p.classList.toggle("active", p === pill);
+          });
+          document.querySelectorAll("#albumAccordion .event-item").forEach(function (item) {
+            const show = target === "all" || item.id === target;
+            item.classList.toggle("hidden", !show);
+            const row = item.querySelector(".event-row");
+            if (row) setAccordionState(row, row.getAttribute("data-panel"), target !== "all" && show);
+          });
         });
       });
 
@@ -873,6 +944,7 @@
       }
 
       applyLanguage();
+      applyStagger(document.querySelector(".tab-panel.active"));
       updateScrollProgress();
     })();
   </script>
